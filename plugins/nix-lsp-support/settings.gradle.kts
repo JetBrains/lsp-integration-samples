@@ -1,0 +1,32 @@
+@file:Suppress("UnstableApiUsage")
+
+import org.jetbrains.intellij.platform.gradle.extensions.intellijPlatform
+
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        maven("https://packages.jetbrains.team/maven/p/ij/intellij-dependencies/")
+    }
+
+    plugins {
+        id("org.jetbrains.kotlin.jvm") version "2.3.20"
+    }
+}
+
+plugins {
+    id("org.jetbrains.intellij.platform.settings") version "2.20.0"
+}
+
+rootProject.name = "nix.lsp"
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        intellijPlatform {
+            defaultRepositories()
+        }
+    }
+}
+
+include("frontend")

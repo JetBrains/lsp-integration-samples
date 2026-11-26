@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Indentation</string>
+	<key>scope</key>
+	<string>source.nix</string>
+	<key>uuid</key>
+	<string>B202F4CC-84C3-4466-8D4C-89778685BDA5</string>
+	<key>settings</key>
+	<dict>
+		<key>increaseIndentPattern</key>
+		<string>(\{|\[|=\s*$|let\s*$)\s*$</string>
+		<key>decreaseIndentPattern</key>
+		<string>^\s*(\}|\]|in\b)</string>
+		<key>bracketIndentNextLinePattern</key>
+		<string></string>
+	</dict>
+</dict>
+</plist>

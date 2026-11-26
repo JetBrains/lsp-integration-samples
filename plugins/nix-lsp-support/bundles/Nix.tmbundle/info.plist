@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Nix</string>
+	<key>uuid</key>
+	<string>90AA78D6-178B-4B6A-AC19-3E5945E2AD82</string>
+	<key>description</key>
+	<string>Syntax highlighting and utilities for the Nix expression language</string>
+	<key>contactName</key>
+	<string>Brian Warsing</string>
+</dict>
+</plist>

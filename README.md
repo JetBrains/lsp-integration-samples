@@ -12,7 +12,7 @@ The template includes LSP integration, the platform's settings UI, and support f
 regular IDEs and split mode (remote development).
 
 1. Copy [`lsp-plugin-template/`](lsp-plugin-template) into your own project directory
-   and open it as a Gradle project with JDK 21.
+   and open it as a Gradle project with the JDK specified in the template README.
 2. Follow the [customization instructions](lsp-plugin-template/README.md#customize)
    to set your plugin metadata, supply a language server, and complete the TODOs.
 3. Run `./gradlew buildPlugin` to build the plugin or `./gradlew runIde` to try it.
@@ -55,6 +55,7 @@ supplying its runtime, and configuring a plugin:
 | [TypeScript](plugins/typescript-lsp-support) | [Native TypeScript](https://github.com/microsoft/TypeScript) |
 | [Tailwind CSS](plugins/tailwind-lsp-support) | [Tailwind CSS IntelliSense](https://github.com/tailwindlabs/tailwindcss-intellisense) |
 | [Swift](plugins/swift-lsp-support) | [SourceKit-LSP](https://github.com/swiftlang/sourcekit-lsp) |
+| [Nix](plugins/nix-lsp-support) | [nixd](https://github.com/nix-community/nixd) |
 
 ## Sample projects
 

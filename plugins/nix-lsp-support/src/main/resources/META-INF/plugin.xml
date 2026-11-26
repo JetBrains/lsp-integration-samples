@@ -1,0 +1,22 @@
+<idea-plugin>
+    <id>nix.lsp</id>
+    <name>Nix LSP</name>
+    <vendor url="https://jetbrains.com/">JetBrains</vendor>
+    <description><![CDATA[
+        <p>Provides completion, diagnostics, and navigation for <code>.nix</code> files
+        through <a href="https://github.com/nix-community/nixd">nixd</a>.</p>
+        <p>Provides syntax highlighting using TextMate Bundles. Includes the MIT-licensed
+        <a href="https://github.com/brianwarsing/nix.tmbundle">Nix TextMate bundle by Brian Warsing</a>.</p>
+        <p>Install Nix and nixd on the project execution host and make <code>nixd</code>
+        available on <code>PATH</code>. To select an executable explicitly, set <code>NIXD_PATH</code>
+        in <b>Settings | Languages &amp; Frameworks | Language Servers | Nix (nixd) | Environment variables</b>.</p>
+    ]]></description>
+
+    <dependencies>
+        <plugin id="org.jetbrains.plugins.textmate"/>
+    </dependencies>
+
+    <content>
+        <module name="nix.lsp.frontend" loading="required"/>
+    </content>
+</idea-plugin>

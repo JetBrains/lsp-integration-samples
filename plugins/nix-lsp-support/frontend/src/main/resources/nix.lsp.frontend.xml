@@ -1,0 +1,17 @@
+<idea-plugin>
+    <dependencies>
+        <module name="intellij.platform.frontend"/>
+        <module name="intellij.platform.eel.provider"/>
+        <module name="intellij.platform.lsp"/>
+        <module name="intellij.platform.lsp.impl"/>
+        <module name="intellij.textmate"/>
+    </dependencies>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.lsp.integrationProvider implementation="org.jetbrains.lsp.samples.nix.NixLspIntegrationProvider"/>
+        <platform.lsp.serverSettingsProvider implementation="org.jetbrains.lsp.samples.nix.NixLspServerSettingsProvider"/>
+        <textmate.bundleProvider implementation="org.jetbrains.lsp.samples.nix.NixTextMateBundleProvider"/>
+        <fileType name="textmate" extensions="nix"/>
+        <fileIconProvider implementation="org.jetbrains.lsp.samples.nix.NixFileIconProvider"/>
+    </extensions>
+</idea-plugin>
