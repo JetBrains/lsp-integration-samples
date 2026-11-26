@@ -161,6 +161,12 @@ Run the checks relevant to the implemented setup and fix failures within that de
 extra product features or a broad test framework merely to satisfy optional verification scenarios.
 Report the outcomes of the build, package inspection, server startup, and editor smoke test.
 
+For a GitHub-hosted plugin, recommend CI that builds the ZIP, runs `verifyPluginStructure`, and
+uploads the ZIP on pushes and pull requests. When adding CI, adapt
+`.github/workflows/build-plugin.yml.example` from the copied template. Keep the build JDK and
+artifact paths aligned with the project. For a plugin in a subdirectory, follow the Nix workflow's
+path filters and working directory. [Template workflow example](https://github.com/JetBrains/lsp-integration-samples/blob/main/lsp-plugin-template/.github/workflows/build-plugin.yml.example) · [Nix workflow](https://github.com/JetBrains/lsp-integration-samples/blob/main/.github/workflows/build-nix-plugin.yml)
+
 If network access, a runtime, another OS, or an interactive IDE is unavailable, finish the independent
 checks and report exactly which check is blocked or untested. Do not report an interactive smoke test
 as passed based on compilation or a server version command. Ask the user to perform only the remaining

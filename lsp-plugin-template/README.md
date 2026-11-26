@@ -132,6 +132,17 @@ The plugin ZIP is in `build/distributions/`. Use `gradlew.bat` on Windows. Insta
 in a test IDE profile and open a sample file to verify the editor integrations and language
 server features you configured.
 
+## Build on GitHub Actions
+
+For a GitHub-hosted plugin, use CI to build the ZIP, verify its structure, and upload it on
+pushes and pull requests. To enable the example for a standalone plugin repository, rename
+it to `.github/workflows/build-plugin.yml`. Keep the workflow's Java version aligned with
+the project's build JDK. [Example workflow](.github/workflows/build-plugin.yml.example)
+
+If the plugin lives in a repository subdirectory, set the build step's `working-directory`,
+prefix the artifact path with the plugin directory, and scope the triggers to that directory
+and the workflow file. [Nix plugin workflow](https://github.com/JetBrains/lsp-integration-samples/blob/main/.github/workflows/build-nix-plugin.yml)
+
 For general template conventions, see the JetBrains
 [plugin template](https://github.com/JetBrains/intellij-platform-plugin-template)
 and [modular plugin template](https://github.com/JetBrains/intellij-platform-modular-plugin-template).
