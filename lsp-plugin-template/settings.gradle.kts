@@ -4,7 +4,6 @@ import org.jetbrains.intellij.platform.gradle.extensions.intellijPlatform
 
 pluginManagement {
     repositories {
-        maven("https://central.sonatype.com/repository/maven-snapshots/")
         mavenCentral()
         gradlePluginPortal()
         maven("https://packages.jetbrains.team/maven/p/ij/intellij-dependencies/")
@@ -16,7 +15,7 @@ pluginManagement {
 }
 
 plugins {
-    id("org.jetbrains.intellij.platform.settings") version "2.20.0-SNAPSHOT"
+    id("org.jetbrains.intellij.platform.settings") version "2.20.0"
 }
 
 // TODO: Rename the project and the matching template.lsp.frontend module in both XML descriptors.

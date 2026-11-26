@@ -2,7 +2,7 @@
 
 ## Keep discovery small
 
-Implement one documented lookup method for the chosen delivery strategy:
+Document how the plugin locates the executable for the chosen delivery strategy.
 
 - **Bundled:** Resolve the known entry point relative to the installed plugin.
 - **Downloaded:** Resolve the known entry point in the chosen download cache.
@@ -16,10 +16,15 @@ can call for additional resolution logic, but failure of the chosen lookup shoul
 a clear error with installation/PATH instructions. Ask about an unresolved setup choice instead
 of building a discovery framework.
 
-Use the template's platform LSP settings for file patterns, arguments, environment variables,
-and initialization options. A need to locate an executable does not authorize a separate settings
-page. If the user needs customization the platform settings cannot express, explain the specific
-gap and ask how they want to handle it; do not silently add a new UI or persistence layer.
+Use the platform LSP settings for file patterns, arguments, environment variables, and
+initialization options. When users need to select a specific installation, a named environment
+entry in **Language Servers** can hold an absolute path. The Nix sample uses EEL
+`findExeFilesInPath` with the configured absolute path or the executable name for host PATH lookup.
+An invalid explicit path should produce a launch error with the setting's name and a remedy.
+
+Consult the server docs when it requests `workspace/configuration`. That request has its own
+response schema and handling apart from the initialization options sent with `initialize`.
+Check whether an empty response could replace settings supplied through command-line arguments.
 
 ## Implement only the selected delivery method
 
@@ -57,6 +62,7 @@ Use the same checkout as the template, or obtain the relevant files from
 
 | Directory | Useful pattern |
 | --- | --- |
+| `plugins/nix-lsp-support` | User-installed native server, EEL lookup, and an explicit executable path through the platform settings. |
 | `plugins/lua-lsp-support` | Bundled native distribution, settings provider, and execution-host deployment. |
 | `plugins/bazel-lsp-support` | Bundled executable, external tool prerequisite, and project working directory. |
 | `plugins/typescript-lsp-support` | Native server distributed through npm artifacts; npm does not imply Node is needed. |

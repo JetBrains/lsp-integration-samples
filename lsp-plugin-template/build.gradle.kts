@@ -10,7 +10,7 @@ version = "0.0.1"
 
 dependencies {
     intellijPlatform {
-        intellijIdea("latest") {
+        intellijIdea("2026.3") {
             useInstaller = true
         }
         pluginModule(implementation(project(":frontend")))
@@ -18,12 +18,11 @@ dependencies {
 }
 
 intellijPlatform {
-    splitMode = true
     pluginInstallationTarget = SplitModeAware.PluginInstallationTarget.FRONTEND
 
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "263"
+            sinceBuild = "263.7307"
         }
     }
 }

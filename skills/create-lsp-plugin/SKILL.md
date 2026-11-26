@@ -1,6 +1,6 @@
 ---
 name: create-lsp-plugin
-description: Create an IntelliJ Platform language support plugin from JetBrains' LSP template, reusing its built-in settings support. Covers server setup, plugin metadata, packaging, and IDE verification.
+description: Create an IntelliJ Platform language plugin from the JetBrains LSP template. Covers server setup, built-in settings, editor integration, packaging, and IDE verification.
 ---
 
 # Create an LSP plugin
@@ -10,7 +10,7 @@ Create a standalone plugin from `lsp-plugin-template/` in
 Use the current template and examples as source material; this skill does not embed a second copy.
 Work in the user's destination, leaving the source template unchanged.
 
-## Defaults: keep the plugin close to the template
+## Defaults
 
 - Reuse `LspIntegrationSettingsProvider`, `LspPluginServerConfiguration`, and the platform's LSP
   settings UI. **Do not create a separate settings page unless the user explicitly requests one.**
@@ -30,7 +30,9 @@ Infer what you can from the request and project. Establish only what is needed t
 
 - Language, supported extensions and special filenames, and a small project suitable for testing.
 - Destination directory, plugin name, unique plugin ID, vendor, description, and initial version.
-  Suggest technical names when absent; ask for ownership/vendor details instead of attributing the plugin to JetBrains.
+  Suggest technical names when absent. Use an unreserved ID such as `acme.language.lsp`.
+  The verifier reports IDs under prefixes such as `com.intellij` and `org.jetbrains` as invalid.
+  Ask for the vendor if ownership is unclear.
 - Server implementation, upstream documentation, version, LSP transport and launch command.
   A compiler or CLI for the language is not necessarily its language server.
 - How the **server** is supplied: bundled in the plugin, downloaded on demand, or installed by the user/project.
@@ -51,6 +53,22 @@ Metadata and the clean copy can proceed while awaiting the answer.
 
 Record the decisions, exact command structure, runtime requirements, and supported platforms in the
 generated plugin's README. Distinguish what the plugin supplies from what users must install.
+
+### Identify missing editor assets early
+
+Check the target IntelliJ IDEA build and the project for suitable highlighting and language icons.
+If either resource is missing for a new language integration, ask the user early for the missing
+assets in one focused question. Honor any explicit limits on editor features.
+
+- For highlighting, ask for a path or upstream URL to a licensed TextMate bundle that covers the
+  language's file extensions and special filenames.
+- For icons, ask for an SVG or an existing asset that can be adapted. A 16 × 16 SVG can serve
+  both the file icon and the Language Services widget. Request a 40 × 40 plugin logo if plugin
+  branding is in scope, or ask whether to derive it from the language icon.
+
+If the user has no assets, offer to find a licensed bundle or design matching icons. Continue
+with the scaffold and server setup while the assets are pending. Record any outstanding editor
+features in the handoff.
 
 ## 2. Obtain and copy a clean template
 
@@ -93,26 +111,26 @@ and LSP server ID. Keep a consistent mapping while editing. For a Gradle project
 | Kotlin package directories and both `TemplateLsp*.kt` files | Rename directories, packages, files, provider/settings/descriptor classes, and all references. |
 | `frontend/src/main/resources/template.lsp.frontend.xml` | Rename to match the content module; update both implementation class names. Add file type registration only when the target IDE does not recognize the language. |
 | `*LspServerSettingsProvider.kt` | Customize the existing provider's server ID, display name, file patterns, arguments, environment defaults, and initialization options as needed. Keep the platform settings integration; no separate settings page by default. |
-| `*LspIntegrationProvider.kt` | Implement file matching, client startup, executable/runtime resolution, command construction, and actionable setup errors. |
+| `*LspIntegrationProvider.kt` | Reuse the file-match and client-start logic. Implement executable/runtime resolution, command construction, and actionable setup errors. |
 | `README.md` | Replace template instructions with plugin purpose, supported files/features, setup, platforms, build/install/run instructions, and a concrete verification procedure. |
 
-The template currently uses platform **263 APIs** and the IntelliJ Platform Gradle Plugin snapshot
-declared in `settings.gradle.kts`. Check the checked-out versions and API sources before adapting
-examples. Do not lower compatibility bounds merely to make installation possible. Prefer a tested,
-explicit IDE version for the generated plugin and document any snapshot dependency. Use a JDK
-compatible with the chosen IDE and Gradle versions; the current template README specifies JDK 21.
+Use the pinned IDE and Gradle plugin versions and the JDK specified in the template README
+as the starting point. Check API compatibility when adapting examples or changing the target.
+Keep `runIde` available for the regular IDE and use `runIdeSplitMode` for split mode with the
+frontend installation target.
 
 For the integration provider:
 
-1. Construct the renamed descriptor in `fileOpened`; check `descriptor.isSupportedFile(file)` and
-   call `clientStarter.ensureClientStarted(descriptor)` only for matching files and ready prerequisites.
-   Use the same effective file patterns for startup and document support so user overrides work.
+1. Use the template's descriptor check in `fileOpened` so the effective project file patterns
+   govern both client startup and document support. If the delivery strategy needs asynchronous
+   provisioning, start the client after provisioning finishes.
 2. Keep `LspIntegrationSettings.getInstanceOrNull(project)?.getPluginConfiguration(SERVER_ID)` and
    the fallback configuration. Preserve `configuration.arguments`,
    `configuration.environmentVariables.configureCommandLine(...)`, and
    `configuration.createInitializationOptions()` when implementing the command.
-3. Resolve real server and runtime paths. Pass the executable and individual arguments to
-   `GeneralCommandLine`; include required server entry points and LSP mode flags exactly once.
+3. Resolve real server and runtime paths in the command builder. Throw an actionable
+   `ExecutionException` if a required installation is missing. Pass the executable and arguments
+   to `GeneralCommandLine` individually. Include required entry points and LSP mode flags once.
    Set the project working directory if the server needs it. Keep protocol stdout free of log output.
 4. Use platform LSP lifecycle management instead of spawning a separate unmanaged server per file.
    If the selected strategy requires downloads/runtime setup, use the appropriate existing platform
@@ -122,9 +140,12 @@ For the integration provider:
    Follow the deployment guidance in [server-setup.md](references/server-setup.md); a frontend-local
    installation path alone is insufficient.
 
-Inspect existing file types and dependencies before registering new ones. The template's commented
-TextMate registration is an example, not proof that TextMate is available in every target IDE.
-Do not claim syntax highlighting or other features solely because an LSP server starts.
+For highlighting and icons, use the **Add editor support** section of the template README.
+Reuse editor support already provided by the target IDE. A TextMate integration needs a grammar,
+the plugin and frontend module dependencies, a bundle provider, and an effective file association.
+Use the Nix example for packaging a vendored grammar alongside the installed plugin and sharing
+one SVG between file icons and the Language Services widget. Add an appropriately sized plugin logo
+when the requested deliverable includes branding.
 
 Search the generated sources, resources, Gradle files, and README for `TODO`, `TemplateLsp`,
 `org.jetbrains.lsp.samples.template`, `template.lsp`, `lsp.plugin.template`,
@@ -138,7 +159,7 @@ Follow [verification.md](references/verification.md). It includes Gradle command
 server/runtime checks, regular and split IDE runs, and an observable language-feature smoke test.
 Run the checks relevant to the implemented setup and fix failures within that design. Do not create
 extra product features or a broad test framework merely to satisfy optional verification scenarios.
-Treat build success, correct packaging, server startup, and working IDE features as separate results.
+Report the outcomes of the build, package inspection, server startup, and editor smoke test.
 
 If network access, a runtime, another OS, or an interactive IDE is unavailable, finish the independent
 checks and report exactly which check is blocked or untested. Do not report an interactive smoke test

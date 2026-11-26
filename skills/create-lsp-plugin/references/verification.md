@@ -24,6 +24,11 @@ Inspect the ZIP(s) in `build/distributions/` with `unzip -l` or Python's `zipfil
 nested JARs as needed. Confirm the plugin ID, name, vendor, description, version, compatibility
 bounds, frontend module, and registered classes.
 
+For TextMate, confirm the grammar, bundle metadata, and license are in the directory the provider
+resolves in the ZIP and sandbox. Check the root plugin and frontend module dependencies, provider
+registration, and file mapping. For icons, check that the frontend JAR contains the SVGs used by the
+file and Language Services providers and that the root JAR contains any 40 × 40 `META-INF/pluginIcon*.svg`.
+
 For a bundled server/runtime, check the exact entry point and required supporting files against
 the launch code, including executable permissions and the correct OS/CPU artifact. Check the
 `runIde` sandbox layout too: native distribution ZIPs and the sandbox can differ. Use a temporary
@@ -54,6 +59,9 @@ Document the supported file to open and the expected result.
    Open another supported file to confirm client reuse.
 4. Check the selected setup's missing-prerequisite behavior. A clear error with a remedy is enough
    for user-installed tools; a custom setup UI is not required.
+5. For TextMate highlighting, look for visibly distinct tokens such as comments, keywords, and
+   strings in a sample file. For custom icons, check the applicable Project view, editor tab,
+   Language Services widget, and Plugins page. Test both themes when providing two variants.
 
 For the intended split-mode target, repeat the key checks with:
 
@@ -64,9 +72,9 @@ For the intended split-mode target, repeat the key checks with:
 Test a different execution-host OS/CPU only when that support is claimed and an environment is available.
 Do not claim remote compatibility based solely on a local split-mode run.
 
-Install the built plugin ZIP in a compatible test IDE/profile via Settings → Plugins → Install Plugin
-from Disk and repeat the key smoke test to catch packaging differences. Preserve the user's working
-IDE configuration.
+Install the built ZIP in a compatible test IDE profile via **Settings → Plugins → Install Plugin
+from Disk** and repeat the key smoke test. A temporary profile also lets you exercise the ZIP if a
+Gradle sandbox launch is blocked. Preserve the user's working IDE configuration.
 
 ## Handoff
 

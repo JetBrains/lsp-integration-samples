@@ -17,8 +17,10 @@ class TemplateLspIntegrationProvider : LspIntegrationProvider {
         file: VirtualFile,
         clientStarter: LspIntegrationProvider.LspClientStarter,
     ) {
-        // TODO: Check whether the opened file is supported, then call
-        // clientStarter.ensureClientStarted with your server descriptor.
+        val descriptor = TemplateLspServerDescriptor(project)
+        if (descriptor.isSupportedFile(file)) {
+            clientStarter.ensureClientStarted(descriptor)
+        }
     }
 }
 
