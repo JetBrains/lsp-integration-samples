@@ -5,7 +5,9 @@ rootProject.name = "tailwind-lsp-support"
 pluginManagement {
     repositories {
         maven("https://central.sonatype.com/repository/maven-snapshots/")
+        mavenCentral()
         gradlePluginPortal()
+        maven("https://packages.jetbrains.team/maven/p/ij/intellij-dependencies/")
     }
 
     plugins {
@@ -16,7 +18,7 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-    id("org.jetbrains.intellij.platform.settings") version "2.19.0-SNAPSHOT"
+    id("org.jetbrains.intellij.platform.settings") version "2.20.1"
 }
 
 dependencyResolutionManagement {

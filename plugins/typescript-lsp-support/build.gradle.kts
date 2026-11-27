@@ -13,7 +13,7 @@ subprojects {
 
 dependencies {
     intellijPlatform {
-        intellijIdea("latest") {
+        intellijIdea("2026.3") {
             useInstaller = true
         }
         pluginModule(implementation(project(":frontend")))

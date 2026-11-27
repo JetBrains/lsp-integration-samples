@@ -45,7 +45,7 @@ would run the project's own `tailwindcss-language-server` when one is installed 
 
 > [!NOTE]
 > `withNodeRuntimeEnsured` and `LspNodeRuntimeManager` live in `com.intellij.platform.lsp.impl.nodeRuntime`
-> and require a recent IntelliJ IDEA 263 EAP build, hence `sinceBuild = "263"`.
+> and require IntelliJ IDEA 2026.3 (build series 263) or later.
 
 To move to a newer server release, change `tailwindServerVersion` in
 [build.gradle.kts][file:build.gradle.kts].
@@ -98,7 +98,9 @@ It applies three Gradle plugins:
 The `intellijPlatform` dependencies block selects the IDE to compile against:
 
 ```kotlin
-intellijIdeaUltimate("263-EAP-SNAPSHOT")
+intellijIdea("2026.3") {
+    useInstaller = true
+}
 ```
 
 See [Target Versions][docs:target-version] for more information.

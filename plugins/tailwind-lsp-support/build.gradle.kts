@@ -7,13 +7,12 @@ plugins {
     id("org.jetbrains.intellij.platform")
 }
 
-
 dependencies {
     testImplementation(libs.junit)
 
     intellijPlatform {
-        intellijIdeaUltimate("263-EAP-SNAPSHOT") {
-            useInstaller = false
+        intellijIdea("2026.3") {
+            useInstaller = true
         }
         testFramework(TestFrameworkType.Platform)
     }
