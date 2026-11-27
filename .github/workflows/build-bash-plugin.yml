@@ -1,0 +1,44 @@
+name: Build Bash LSP plugin
+
+on:
+  push:
+    paths:
+      - 'plugins/bash-lsp-support/**'
+      - '.github/workflows/build-bash-plugin.yml'
+  pull_request:
+    paths:
+      - 'plugins/bash-lsp-support/**'
+      - '.github/workflows/build-bash-plugin.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: plugins/bash-lsp-support/server/package-lock.json
+
+      - name: Build and verify plugin
+        working-directory: plugins/bash-lsp-support
+        run: ./gradlew buildPlugin verifyPluginStructure --no-daemon
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v5
+        with:
+          name: bash-lsp
+          path: plugins/bash-lsp-support/build/distributions/*.zip
+          if-no-files-found: error
