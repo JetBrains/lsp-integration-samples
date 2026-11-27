@@ -34,6 +34,10 @@ the launch code, including executable permissions and the correct OS/CPU artifac
 `runIde` sandbox layout too: native distribution ZIPs and the sandbox can differ. Use a temporary
 extraction to check installed paths, rather than relying on files in the source checkout.
 
+For a bundled npm server, confirm the pinned package version, entry point, required dependency
+tree and assets, and notices in the extracted plugin. If upstream documents a version command,
+run it against the extracted entry point with the same runtime the plugin uses.
+
 For an installed or downloaded server, verify the agreed lookup/setup path and runtime prerequisites.
 An upstream-documented version command can help; do not invent flags or treat a process waiting
 on stdio as a successful LSP initialization.
@@ -62,6 +66,11 @@ Document the supported file to open and the expected result.
 5. For TextMate highlighting, look for visibly distinct tokens such as comments, keywords, and
    strings in a sample file. For custom icons, check the applicable Project view, editor tab,
    Language Services widget, and Plugins page. Test both themes when providing two variants.
+
+For automatic Node.js provisioning, use a fresh sandbox with no managed runtime installed and a
+project with no server installation. Configure the server's `PATH` without system Node.js. Open a
+supported file and verify that the runtime is provisioned and the server initializes using the
+managed executable and bundled entry point. Restart and check that it reuses the runtime.
 
 For the intended split-mode target, repeat the key checks with:
 

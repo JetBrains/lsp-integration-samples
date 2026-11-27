@@ -41,10 +41,8 @@ required upstream notices. Build native variants only for the intended targets.
 
 ## Check the runtime, separately from the server
 
-- **Node.js:** Check whether the package contains JavaScript or a native executable. If Node is
-  needed, use the chosen managed or installed runtime. The Tailwind example shows
-  `withNodeRuntimeEnsured` and `LspNodeRuntimeManager`; verify compatibility with the target IDE.
-  Avoid `npx` silently downloading or selecting a different server from the project.
+- **Node.js:** Check whether the npm package contains JavaScript or a standalone native executable.
+  See [Node.js servers](nodejs.md) for the managed runtime and build-time packaging patterns.
 - **.NET:** Check whether the release is self-contained or requires a runtime/SDK and which version.
   Keep companion files with the server. The Bicep example shows runtime detection and provisioning;
   reuse only the parts needed by the chosen strategy.
@@ -66,7 +64,8 @@ Use the same checkout as the template, or obtain the relevant files from
 | `plugins/lua-lsp-support` | Bundled native distribution, settings provider, and execution-host deployment. |
 | `plugins/bazel-lsp-support` | Bundled executable, external tool prerequisite, and project working directory. |
 | `plugins/typescript-lsp-support` | Native server distributed through npm artifacts; npm does not imply Node is needed. |
-| `plugins/tailwind-lsp-support` | Bundled npm server and managed Node runtime. |
+| `plugins/tailwind-lsp-support` | Self-contained npm tarball and managed Node.js runtime. |
+| `plugins/bash-lsp-support` | Lockfile-based npm dependency bundling, managed Node.js, and split-mode deployment. |
 | `plugins/bicep-lsp-support` | Bundled .NET server and runtime setup. |
 
 Read the relevant Gradle configuration and provider/runtime code. Do not copy a sample's entire

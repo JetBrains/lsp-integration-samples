@@ -48,6 +48,8 @@ arguments, runtime prerequisites, and delivery method are known. Do not survey a
 search the user's machine for installations without a concrete need.
 
 Read the relevant parts of [server-setup.md](references/server-setup.md) for the chosen approach.
+For a Node.js server or a server distributed through npm, also read
+[Node.js servers](references/nodejs.md) for package layout and managed runtime setup.
 If setup remains unclear, ask about that specific gap rather than inventing fallback strategies.
 Metadata and the clean copy can proceed while awaiting the answer.
 
@@ -164,8 +166,9 @@ Report the outcomes of the build, package inspection, server startup, and editor
 For a GitHub-hosted plugin, recommend CI that builds the ZIP, runs `verifyPluginStructure`, and
 uploads the ZIP on pushes and pull requests. When adding CI, adapt
 `.github/workflows/build-plugin.yml.example` from the copied template. Keep the build JDK and
-artifact paths aligned with the project. For a plugin in a subdirectory, follow the Nix workflow's
-path filters and working directory. [Template workflow example](https://github.com/JetBrains/lsp-integration-samples/blob/main/lsp-plugin-template/.github/workflows/build-plugin.yml.example) · [Nix workflow](https://github.com/JetBrains/lsp-integration-samples/blob/main/.github/workflows/build-nix-plugin.yml)
+artifact paths aligned with the project. Provision Node.js and npm in CI if Gradle runs `npm ci`.
+For a plugin in a subdirectory, follow the Nix workflow's path filters and working directory.
+[Template workflow example](https://github.com/JetBrains/lsp-integration-samples/blob/main/lsp-plugin-template/.github/workflows/build-plugin.yml.example) · [Nix workflow](https://github.com/JetBrains/lsp-integration-samples/blob/main/.github/workflows/build-nix-plugin.yml)
 
 If network access, a runtime, another OS, or an interactive IDE is unavailable, finish the independent
 checks and report exactly which check is blocked or untested. Do not report an interactive smoke test
