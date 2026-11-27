@@ -1,0 +1,15 @@
+<idea-plugin>
+    <dependencies>
+        <module name="intellij.libraries.eclipse.lsp4j"/>
+        <module name="intellij.libraries.kotlinx.coroutines.core"/>
+        <module name="intellij.platform.eel.provider"/>
+        <module name="intellij.platform.frontend"/>
+        <module name="intellij.platform.lsp"/>
+        <module name="intellij.platform.lsp.impl"/>
+    </dependencies>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.lsp.integrationProvider implementation="org.jetbrains.lsp.samples.bash.BashLspIntegrationProvider"/>
+        <platform.lsp.serverSettingsProvider implementation="org.jetbrains.lsp.samples.bash.BashLspServerSettingsProvider"/>
+    </extensions>
+</idea-plugin>

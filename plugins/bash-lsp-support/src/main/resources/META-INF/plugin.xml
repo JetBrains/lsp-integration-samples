@@ -1,0 +1,15 @@
+<idea-plugin>
+    <id>bash.lsp</id>
+    <name>Bash LSP</name>
+    <vendor url="https://jetbrains.com/">JetBrains</vendor>
+    <description><![CDATA[
+        <p>Provides completion, navigation, hover, and diagnostics for Bash and shell scripts
+        through the bundled <a href="https://github.com/bash-lsp/bash-language-server">Bash Language Server</a>.</p>
+        <p>Node.js is installed automatically on supported macOS and Linux project execution hosts.
+        ShellCheck provides additional diagnostics when installed.</p>
+    ]]></description>
+
+    <content>
+        <module name="bash-lsp-support.frontend" loading="required"/>
+    </content>
+</idea-plugin>

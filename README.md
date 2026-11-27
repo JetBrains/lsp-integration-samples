@@ -51,6 +51,7 @@ supplying its runtime, and configuring a plugin:
 | --- | --- |
 | [Lua](plugins/lua-lsp-support) | [LuaLS](https://github.com/LuaLS/lua-language-server) |
 | [Bazel](plugins/bazel-lsp-support) | [bazel-lsp](https://github.com/cameron-martin/bazel-lsp) |
+| [Bash](plugins/bash-lsp-support) | [Bash Language Server](https://github.com/bash-lsp/bash-language-server) |
 | [Bicep](plugins/bicep-lsp-support) | [Bicep](https://github.com/Azure/bicep) |
 | [TypeScript](plugins/typescript-lsp-support) | [Native TypeScript](https://github.com/microsoft/TypeScript) |
 | [Tailwind CSS](plugins/tailwind-lsp-support) | [Tailwind CSS IntelliSense](https://github.com/tailwindlabs/tailwindcss-intellisense) |

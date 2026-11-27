@@ -29,11 +29,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 class BazelLspIntegrationProvider : LspIntegrationProvider {
-    override fun fileOpened(
-        project: Project,
-        file: VirtualFile,
-        clientStarter: LspIntegrationProvider.LspClientStarter,
-    ) {
+    override fun fileOpened(project: Project, file: VirtualFile, clientStarter: LspIntegrationProvider.LspClientStarter) {
         val descriptor = BazelLspServerDescriptor(project)
         if (descriptor.isSupportedFile(file)) {
             clientStarter.ensureClientStarted(descriptor)
