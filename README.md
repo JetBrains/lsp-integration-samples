@@ -1,5 +1,8 @@
 # LSP Integration Samples
 
+To propose a new plugin or update an existing one, see the
+[contributing guide](CONTRIBUTING.md).
+
 This repository provides a [plugin template](lsp-plugin-template) and a
 [`create-lsp-plugin` Codex skill](skills/create-lsp-plugin/SKILL.md) for creating
 IntelliJ Platform plugins based on the Language Server Protocol (LSP).
